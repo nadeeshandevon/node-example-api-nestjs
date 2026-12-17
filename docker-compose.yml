@@ -1,0 +1,17 @@
+# Uses the MongoDB from ../node-example-api-mongo, so start that stack first
+services:
+  api:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      MONGO_URI: mongodb://mongo:27017/customer_api
+      PORT: 3001
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+    networks:
+      - shared
+
+networks:
+  shared:
+    external: true
+    name: node-example-api-mongo_default
